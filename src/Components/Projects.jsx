@@ -2,21 +2,20 @@ import React, { useState } from "react";
 import ProjectTile from "./ProjectTile";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import VoxcImage from "../assets/Projects/voxc.png";
-import chat from "../assets/Projects/voxc.png";
-import gd from "../assets/Projects/gd.png";
-import viva from "../assets/Projects/viva.png";
+import ChatIoImage from "../assets/Projects/ChatIoImage.png";
+import NexusTokenImage from "../assets/Projects/NexusTokenImage.png";
 import App from "../assets/Projects/app.png"
 
 const myProjects = [
   {
     id: 1,
-    title: "VOXC: Instant AI Access",
+    title: "VOXC: AI-Powered Chrome Extension",
     description:
-      "A Chrome extension offering instant AI assistance through voice commands and smart actions.",
+      "A Chrome extension offering instant AI assistance through voice-driven commands and smart actions.",
     subDescription: [
-      "Built with Chrome Extensions API, Web Speech API, and Gemini 2.0 Flash API for real-time AI access.",
-      "Enabled voice interaction on any webpage using the Web Speech API.",
-      "Implemented AI-powered summarization, translation, and contextual replies for improved productivity.",
+      "Built with Chrome Extensions API, Web Speech API, and Gemini 2.0 Flash API.",
+      "Provides real-time voice interaction, enabling summarization, translation, and contextual replies.",
+      "Achieved 150+ downloads and improved user interaction speed by ~25%.",
     ],
     href: "",
     logo: "",
@@ -28,70 +27,74 @@ const myProjects = [
       { id: 4, name: "Gemini API", path: "/assets/logos/gemini.svg" },
     ],
   },
+
   {
     id: 2,
-    title: "Campus App",
+    title: "NexusPrice – Token Price Fetcher",
     description:
-      "An interactive campus app providing real-time chat, event updates, and campus resources for students and faculty.",
+      "A high-performance crypto price engine providing historical and real-time token prices with fast caching.",
     subDescription: [
-      "Built with React for a responsive and intuitive frontend experience.",
-      "Implemented real-time chat using Socket.io and Express backend.",
-      "Integrated MongoDB for scalable data storage of users, messages, and events.",
-      "Features include instant messaging, notifications, campus map, and announcements.",
-      "Optimized for both desktop and mobile users with a clean UI.",
+      "Built with Next.js, Redis caching, and Alchemy API for ultra-fast price retrieval.",
+      "Implements interpolation fallback to ensure consistent results during missing data points.",
+      "Processes 500+ background jobs per minute using BullMQ workers and MongoDB.",
     ],
-    href: "", // add link if you have a live demo or repo
-    logo: "", // optional logo path
-    image: App, // update with actual image path
+    href: "",
+    logo: "",
+    image: NexusTokenImage, // replace with your file
     tags: [
-      { id: 1, name: "React", path: "/assets/logos/react.svg" },
-      { id: 2, name: "Socket.io", path: "/assets/logos/socketio.svg" },
-      { id: 3, name: "MongoDB", path: "/assets/logos/mongodb.svg" },
-      { id: 4, name: "Express", path: "/assets/logos/express.svg" },
-      { id: 5, name: "TailwindCSS", path: "/assets/logos/tailwindcss.svg" },
+      { id: 1, name: "Next.js", path: "/assets/logos/nextjs.svg" },
+      { id: 2, name: "Redis", path: "/assets/logos/redis.svg" },
+      { id: 3, name: "BullMQ", path: "/assets/logos/bullmq.svg" },
+      { id: 4, name: "Alchemy API", path: "/assets/logos/alchemy.svg" },
+      { id: 5, name: "MongoDB", path: "/assets/logos/mongodb.svg" },
     ],
   },
 
   {
     id: 3,
-    title: "Vivacity Website",
+    title: "Campus App",
     description:
-      "A high-performance event site built for 20,000+ monthly users with animation and responsiveness.",
+      "A cross-platform campus application adopted by 2500+ users, offering unified, real-time campus services.",
     subDescription: [
-      "Designed a modern, performant frontend using React and TailwindCSS.",
-      "Built a dynamic carousel component boosting user engagement by 15%.",
-      "Implemented responsive layouts and sticky footer with navigation/contact links.",
+      "Built with React Native for a fast and smooth experience on both Android and iOS.",
+      "Includes 5 core modules: directory, canteen ordering, navigation, FAQs, and announcements.",
+      "Modular architecture supporting offline bundles, knowledge-graph queries, and department extensions.",
     ],
     href: "",
     logo: "",
-    image: viva,
+    image: App, // update with your image
     tags: [
-      { id: 1, name: "React", path: "/assets/logos/react.svg" },
-      { id: 2, name: "TailwindCSS", path: "/assets/logos/tailwindcss.svg" },
-      { id: 3, name: "JavaScript", path: "/assets/logos/javascript.svg" },
-      { id: 4, name: "HTML5", path: "/assets/logos/html5.svg" },
+      { id: 1, name: "React Native", path: "/assets/logos/react.svg" },
+      { id: 2, name: "MongoDB", path: "/assets/logos/mongodb.svg" },
+      { id: 3, name: "Express", path: "/assets/logos/express.svg" },
+      { id: 4, name: "Node.js", path: "/assets/logos/nodejs.svg" },
+      { id: 5, name: "TailwindCSS", path: "/assets/logos/tailwindcss.svg" },
     ],
   },
+
   {
     id: 4,
-    title: "Spacify Website",
+    title: "Chat.io – Real-Time Chat Application",
     description:
-      "An interactive, minimal website built without libraries — pure HTML, CSS, JS.",
+      "A full-stack real-time chat platform with fast messaging, autocorrect, and scalable architecture.",
     subDescription: [
-      "Showcases strong core frontend development skills without any frameworks.",
-      "Animated sections, interactive transitions, and responsive layout.",
-      "Accessed by over 100 users in its first week of launch.",
+      "Built using React, Express, Socket.io, and MongoDB for reliable low-latency communication.",
+      "Implemented server-side autocorrect that significantly improves message accuracy.",
+      "Designed the system to scale for high concurrency and stable message delivery.",
     ],
     href: "",
     logo: "",
-    image: gd,
+    image: ChatIoImage, // add correct path
     tags: [
-      { id: 1, name: "HTML", path: "/assets/logos/html5.svg" },
-      { id: 2, name: "CSS", path: "/assets/logos/css3.svg" },
-      { id: 3, name: "JavaScript", path: "/assets/logos/javascript.svg" },
+      { id: 1, name: "React", path: "/assets/logos/react.svg" },
+      { id: 2, name: "Socket.io", path: "/assets/logos/socketio.svg" },
+      { id: 3, name: "Express", path: "/assets/logos/express.svg" },
+      { id: 4, name: "MongoDB", path: "/assets/logos/mongodb.svg" },
+      { id: 5, name: "Node.js", path: "/assets/logos/nodejs.svg" },
     ],
   },
 ];
+
 
 function Projects() {
   const x = useMotionValue(0);
