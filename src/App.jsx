@@ -1,6 +1,7 @@
 // App.jsx
 import { useEffect, useRef } from "react";
 import LocomotiveScroll from "locomotive-scroll";
+import { Analytics } from "@vercel/analytics/react";
 import Hero from "./Components/Hero";
 import About from "./Components/About";
 import Banner from "./Components/Banner";
@@ -42,6 +43,7 @@ function App() {
         <Banner text="🔗 LET’S CREATE SOMETHING TOGETHER" speed={-8} direction="horizontal" />
         <Connect />
       </div>
+      <Analytics />
     </>
   );
 }
